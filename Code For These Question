@@ -1,0 +1,27 @@
+#include<iostream>
+#include<math.h>
+using namespace std;
+
+int main()
+{
+    int num=12345678;
+    int k=4;
+    int PV = pow(10,k);
+    //int PV = 1;
+    // for(int i =1 ;i<= k;i++){
+    //     PV *=10;
+    // }
+    int subNum=num % PV;
+    int reverse = 0;
+     while(subNum != 0){
+         int digit = subNum%10;
+         reverse= reverse *10 +digit;
+         subNum/=10;
+     }
+     num = num / PV;
+     num = num * PV + reverse;
+    
+    
+    cout<<num<<endl;
+    return 0;
+}
